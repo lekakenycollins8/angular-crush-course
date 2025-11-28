@@ -1,0 +1,228 @@
+<main class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-purple-600 via-blue-600 to-pink-600 text-white py-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-6">Component-Scoped Services</h1>
+            <p class="text-xl leading-relaxed mb-4">
+                Learn the difference between component-scoped and app-wide services
+            </p>
+            <div class="bg-white/20 backdrop-blur-sm border-2 border-white/30 rounded-lg p-6 mt-8">
+                <p class="text-lg mb-2">
+                    <strong>🎯 What You're Seeing:</strong>
+                </p>
+                <p class="mb-2">Each counter below has its <strong>own instance</strong> of CounterService. They don't share state!</p>
+                <p>But they all share the <strong>same instance</strong> of UserService (shown at the bottom).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Service Types Comparison</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-8 border-l-4 border-red-500">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">❌ Component-Scoped</h3>
+                    <p class="font-semibold text-gray-700 mb-4">Without providedIn: 'root'</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 font-bold">•</span>
+                            <span>Provided in component's <code class="bg-gray-100 px-2 py-1 rounded text-sm">providers</code> array</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 font-bold">•</span>
+                            <span>New instance for each component</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 font-bold">•</span>
+                            <span>State is NOT shared</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 font-bold">•</span>
+                            <span>Destroyed with component</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-500 font-bold">•</span>
+                            <span>Example: <code class="bg-gray-100 px-2 py-1 rounded text-sm">CounterService</code></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">✅ App-Wide (Singleton)</h3>
+                    <p class="font-semibold text-gray-700 mb-4">With providedIn: 'root'</p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 font-bold">•</span>
+                            <span>Provided at root level</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 font-bold">•</span>
+                            <span>One instance for entire app</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 font-bold">•</span>
+                            <span>State IS shared everywhere</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 font-bold">•</span>
+                            <span>Lives for app lifetime</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-500 font-bold">•</span>
+                            <span>Example: <code class="bg-gray-100 px-2 py-1 rounded text-sm">UserService</code></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button (click)="addCounter()" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 active:scale-95 shadow-lg">
+                    ➕ Add Counter Instance
+                </button>
+                <p class="text-gray-600 mt-4">Open the browser console to see service lifecycle logs!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Instances Section -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Live Counter Instances</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @for (id of counterInstances(); track id) {
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-bold text-purple-700 text-lg">Instance #{{ id }}</span>
+                            <button (click)="removeCounter(id)" class="bg-red-500 text-white px-3 py-1 rounded-md hover:bg-red-600 cursor-pointer transition-colors">
+                                ✕
+                            </button>
+                        </div>
+                        <app-counter />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- Shared Service Demo Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-br from-green-50 to-blue-50 border-2 border-green-300 rounded-xl p-8 shadow-lg">
+                <h2 class="text-3xl font-bold mb-6 text-green-800">🌐 Shared App-Wide Service (UserService)</h2>
+                <div class="bg-white rounded-lg p-6 space-y-3">
+                    <p class="text-lg"><strong>Current User:</strong> {{ userService.currentUserName() }}</p>
+                    <p class="text-lg"><strong>Logged In:</strong> {{ userService.isLoggedIn() ? 'Yes' : 'No' }}</p>
+                    <p class="text-lg"><strong>Total Users:</strong> {{ userService.userCount() }}</p>
+                    <p class="text-sm text-green-700 font-semibold mt-4 pt-4 border-t-2 border-green-200">
+                        👆 This state is the SAME across all components because UserService is a singleton!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Takeaways Section -->
+    <section class="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">🎓 Key Takeaways</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-yellow-800">When to Use Component-Scoped Services</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-600 font-bold">→</span>
+                            <span>Form state for a specific form</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-600 font-bold">→</span>
+                            <span>Component-specific business logic</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-600 font-bold">→</span>
+                            <span>Temporary state that shouldn't persist</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-600 font-bold">→</span>
+                            <span>When you need isolated instances</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-600 font-bold">→</span>
+                            <span>Dialog or modal-specific services</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-800">When to Use App-Wide Services</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-600 font-bold">→</span>
+                            <span>Authentication state</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-600 font-bold">→</span>
+                            <span>Global application state</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-600 font-bold">→</span>
+                            <span>API communication</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-600 font-bold">→</span>
+                            <span>Shared utilities (logging, etc.)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-blue-600 font-bold">→</span>
+                            <span>Data that needs to persist</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Comparison Section -->
+    <section class="py-20 px-6 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">📝 Code Comparison</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg">
+                    <h4 class="text-xl font-bold mb-4 text-green-400">Component-Scoped Service</h4>
+                    <pre class="overflow-x-auto"><code class="text-sm text-gray-300 font-mono">@Injectable()  // No providedIn!
+export class CounterService {{ '{' }}
+  // Each component gets its own instance
+{{ '}' }}
+
+@Component({{ '{' }}
+  providers: [CounterService]  // Provide here
+{{ '}' }})
+export class Counter {{ '{' }}
+  constructor(private counter: CounterService) {{ '{' }}{{ '}' }}
+{{ '}' }}</code></pre>
+                </div>
+
+                <div class="bg-gray-900 rounded-xl p-6 shadow-lg">
+                    <h4 class="text-xl font-bold mb-4 text-green-400">App-Wide Service (Singleton)</h4>
+                    <pre class="overflow-x-auto"><code class="text-sm text-gray-300 font-mono">@Injectable({{ '{' }}
+  providedIn: 'root'  // Singleton!
+{{ '}' }})
+export class UserService {{ '{' }}
+  // Shared across entire app
+{{ '}' }}
+
+@Component({{ '{' }}
+  // No providers needed
+{{ '}' }})
+export class MyComponent {{ '{' }}
+  constructor(private user: UserService) {{ '{' }}{{ '}' }}
+{{ '}' }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

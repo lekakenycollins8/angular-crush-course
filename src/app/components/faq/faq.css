@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+main {
+  @apply p-4;
+}
+
+h2 {
+  @apply text-3xl font-bold;
+}
+
+p {
+  @apply my-4;
+}
+
+section {
+  @apply my-8;
+}
+
+h3 {
+  @apply text-2xl font-bold mb-2;
+}
+
+a {
+  @apply text-blue-500 hover:underline;
+}

@@ -1,0 +1,136 @@
+<div class="services-demo-container">
+    <h1>Angular Services Demo</h1>
+    <p class="intro">This page demonstrates how Angular services work. Services are singleton classes that provide shared functionality and state across your application.</p>
+
+    <!-- User Service Section -->
+    <section class="demo-section">
+        <h2>🔐 User Service (State Management)</h2>
+        <div class="service-info">
+            <p><strong>Current User:</strong> {{ userService.currentUserName() }}</p>
+            <p><strong>Logged In:</strong> {{ userService.isLoggedIn() ? 'Yes' : 'No' }}</p>
+            <p><strong>Total Users:</strong> {{ userService.userCount() }}</p>
+        </div>
+
+        @if (!userService.isLoggedIn()) {
+            <div class="login-form">
+                <input 
+                    type="email" 
+                    [(ngModel)]="loginEmail"
+                    placeholder="Enter email (e.g., john@example.com)"
+                    class="input-field"
+                />
+                <button (click)="handleLogin()" class="btn btn-primary">Login</button>
+            </div>
+        } @else {
+            <div class="user-info">
+                <p>Welcome, {{ userService.user()?.name }}!</p>
+                <p>Role: {{ userService.user()?.role }}</p>
+                <button (click)="handleLogout()" class="btn btn-secondary">Logout</button>
+            </div>
+        }
+
+        <div class="users-list">
+            <h3>All Users:</h3>
+            <ul>
+                @for (user of userService.allUsers(); track user.id) {
+                    <li>{{ user.name }} ({{ user.email }}) - {{ user.role }}</li>
+                }
+            </ul>
+        </div>
+    </section>
+
+    <!-- Data Service Section -->
+    <section class="demo-section">
+        <h2>📊 Data Service (Async Operations)</h2>
+        
+        @if (isLoading()) {
+            <div class="loading">Loading...</div>
+        }
+
+        <div class="posts-section">
+            <h3>Blog Posts</h3>
+            <button (click)="loadPosts()" class="btn btn-primary" [disabled]="isLoading()">
+                Refresh Posts
+            </button>
+
+            <div class="posts-grid">
+                @for (post of posts(); track post.id) {
+                    <div class="post-card">
+                        <h4>{{ post.title }}</h4>
+                        <p class="post-meta">By {{ post.author }} on {{ post.date | date }}</p>
+                        <p class="post-excerpt">{{ post.content.substring(0, 100) }}...</p>
+                        <div class="post-actions">
+                            <button (click)="viewPost(post.id)" class="btn btn-small">View</button>
+                            <button (click)="deletePost(post.id)" class="btn btn-small btn-danger">Delete</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Post Detail Modal -->
+        @if (selectedPost()) {
+            <div class="modal-overlay" (click)="closePostDetail()">
+                <div class="modal-content" (click)="$event.stopPropagation()">
+                    <button class="close-btn" (click)="closePostDetail()">×</button>
+                    <h3>{{ selectedPost()?.title }}</h3>
+                    <p class="post-meta">By {{ selectedPost()?.author }} on {{ selectedPost()?.date | date }}</p>
+                    <p>{{ selectedPost()?.content }}</p>
+                </div>
+            </div>
+        }
+
+        <!-- Create Post Form -->
+        <div class="create-post-form">
+            <h3>Create New Post</h3>
+            <input 
+                type="text" 
+                [(ngModel)]="newPostTitle"
+                placeholder="Post Title"
+                class="input-field"
+            />
+            <textarea 
+                [(ngModel)]="newPostContent"
+                placeholder="Post Content"
+                class="input-field"
+                rows="4"
+            ></textarea>
+            <input 
+                type="text" 
+                [(ngModel)]="newPostAuthor"
+                placeholder="Author Name"
+                class="input-field"
+            />
+            <button (click)="createNewPost()" class="btn btn-primary" [disabled]="isLoading()">
+                Create Post
+            </button>
+        </div>
+    </section>
+
+    <!-- Logger Service Section -->
+    <section class="demo-section">
+        <h2>📝 Logger Service (Shared Utility)</h2>
+        <p>All actions are logged. Check the console and the log list below:</p>
+        
+        <button (click)="clearLogs()" class="btn btn-secondary">Clear Logs</button>
+        
+        <div class="logs-container">
+            @for (log of logger.getLogs(); track $index) {
+                <div class="log-entry">{{ log }}</div>
+            }
+        </div>
+    </section>
+
+    <!-- Key Concepts -->
+    <section class="demo-section concepts">
+        <h2>🎓 Key Service Concepts</h2>
+        <ul>
+            <li><strong>Dependency Injection:</strong> Services are injected into components through the constructor</li>
+            <li><strong>Singleton Pattern:</strong> Services with <code>providedIn: 'root'</code> are created once and shared</li>
+            <li><strong>Separation of Concerns:</strong> Business logic lives in services, not components</li>
+            <li><strong>Reusability:</strong> Multiple components can use the same service instance</li>
+            <li><strong>Testability:</strong> Services can be easily mocked for testing</li>
+            <li><strong>State Management:</strong> Services maintain state across component lifecycle</li>
+        </ul>
+    </section>
+</div>

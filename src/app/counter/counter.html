@@ -1,0 +1,35 @@
+<div class="counter-container">
+    <div class="counter-card">
+        <h3>Component-Scoped Counter</h3>
+        <div class="counter-display">
+            <span class="counter-value">{{ counterService.currentCount() }}</span>
+        </div>
+        
+        <div class="button-group">
+            <button (click)="counterService.decrement()" class="btn btn-secondary">
+                - Decrement
+            </button>
+            <button (click)="counterService.reset()" class="btn btn-outline">
+                Reset
+            </button>
+            <button (click)="counterService.increment()" class="btn btn-primary">
+                + Increment
+            </button>
+        </div>
+
+        <div class="quick-actions">
+            <button (click)="counterService.addValue(5)" class="btn btn-small">+5</button>
+            <button (click)="counterService.addValue(10)" class="btn btn-small">+10</button>
+            <button (click)="counterService.addValue(-5)" class="btn btn-small">-5</button>
+        </div>
+
+        <div class="history-section">
+            <h4>Action History (This Instance Only)</h4>
+            <div class="history-list">
+                @for (action of counterService.actionHistory(); track $index) {
+                    <div class="history-item">{{ action }}</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+
+main {
+  @apply p-4;
+}
+
+h2 {
+  @apply text-3xl font-bold;
+}
+
+p {
+  @apply my-4;
+}
+
+section {
+  @apply my-8;
+}
+
+h3 {
+  @apply text-2xl font-bold mb-2;
+}
+
+section:nth-child(even) {
+  @apply bg-gray-200;
+}
+
+section:nth-child(odd) {
+  @apply bg-white;
+}
+
+section p:first-of-type {
+  @apply mt-0;
+}
+
+section p:last-of-type {
+  @apply mb-0;
+}
+
+section p:last-of-type:not(:first-of-type) {
+  @apply mt-4;
+}

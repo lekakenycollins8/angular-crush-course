@@ -1,0 +1,34 @@
+@import "tailwindcss" reference;
+
+.contact-container {
+    @apply p-4;
+}
+
+.contact-container h1 {
+    @apply text-3xl font-bold mb-2;
+}
+
+.contact-container p {
+    @apply my-4;
+}
+
+.contact-container form {
+    @apply mb-4;
+}
+
+.contact-container .form-group {
+    @apply mb-2;
+}
+
+.contact-container label {
+    @apply block font-bold mb-1;
+}
+
+.contact-container input,
+.contact-container textarea {
+    @apply w-full p-2 border-2 border-gray-300 rounded-md;
+}
+
+.contact-container button {
+    @apply bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600;
+}

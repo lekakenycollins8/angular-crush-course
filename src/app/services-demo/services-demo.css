@@ -1,0 +1,149 @@
+@import "tailwindcss" reference;
+
+.services-demo-container {
+    @apply max-w-6xl mx-auto p-6;
+}
+
+.services-demo-container h1 {
+    @apply text-4xl font-bold mb-4 text-gray-800;
+}
+
+.intro {
+    @apply text-lg text-gray-600 mb-8;
+}
+
+.demo-section {
+    @apply bg-white rounded-lg shadow-md p-6 mb-6;
+}
+
+.demo-section h2 {
+    @apply text-2xl font-bold mb-4 text-gray-800;
+}
+
+.demo-section h3 {
+    @apply text-xl font-semibold mb-3 text-gray-700;
+}
+
+.service-info {
+    @apply bg-gray-50 p-4 rounded-md mb-4;
+}
+
+.service-info p {
+    @apply mb-2;
+}
+
+.login-form {
+    @apply flex gap-2 mb-4;
+}
+
+.input-field {
+    @apply flex-1 px-4 py-2 border-2 border-gray-300 rounded-md focus:outline-none focus:border-blue-500;
+}
+
+.btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600;
+}
+
+.btn-secondary {
+    @apply bg-gray-500 text-white hover:bg-gray-600;
+}
+
+.btn-small {
+    @apply px-3 py-1 text-sm;
+}
+
+.btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+}
+
+.user-info {
+    @apply bg-green-50 p-4 rounded-md mb-4;
+}
+
+.users-list {
+    @apply mt-4;
+}
+
+.users-list ul {
+    @apply list-disc list-inside space-y-1;
+}
+
+.loading {
+    @apply text-center py-4 text-blue-500 font-semibold;
+}
+
+.posts-section {
+    @apply mb-6;
+}
+
+.posts-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4;
+}
+
+.post-card {
+    @apply border-2 border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow;
+}
+
+.post-card h4 {
+    @apply text-lg font-bold mb-2 text-gray-800;
+}
+
+.post-meta {
+    @apply text-sm text-gray-500 mb-2;
+}
+
+.post-excerpt {
+    @apply text-gray-700 mb-3;
+}
+
+.post-actions {
+    @apply flex gap-2;
+}
+
+.modal-overlay {
+    @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+    @apply bg-white rounded-lg p-6 max-w-2xl w-full mx-4 relative;
+}
+
+.close-btn {
+    @apply absolute top-2 right-2 text-3xl text-gray-500 hover:text-gray-700 cursor-pointer bg-transparent border-none;
+}
+
+.create-post-form {
+    @apply mt-6 p-4 bg-gray-50 rounded-lg;
+}
+
+.create-post-form .input-field {
+    @apply w-full mb-3;
+}
+
+.logs-container {
+    @apply mt-4 bg-gray-900 text-green-400 p-4 rounded-md max-h-64 overflow-y-auto font-mono text-sm;
+}
+
+.log-entry {
+    @apply mb-1;
+}
+
+.concepts {
+    @apply bg-blue-50;
+}
+
+.concepts ul {
+    @apply space-y-2;
+}
+
+.concepts li {
+    @apply text-gray-700;
+}
+
+.concepts code {
+    @apply bg-gray-200 px-2 py-1 rounded text-sm font-mono;
+}
